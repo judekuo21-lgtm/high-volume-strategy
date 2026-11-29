@@ -72,26 +72,25 @@ receives 20% of the order.
 The project offers a simulation of the above. A calling environment `Client` creates and submits orders to an `OrderExecutor` object. That object implements a `Strategy` pattern: the caller decides which execution strategy (`TwapStrategy` or `VwapStrategy`) is supposed to be followed. Meanwhile, all orders are received in USD. If the order is directed towards the TSX (the ticker is traded in TSX as per information inside `Market`), the price is converted to CAD prior to being sliced by the strategy, using `CurrencyConverter`. Past volume data are modeled using lists of `MarketData` retrieved from `Market`. Market data and conversion rate are retrieved from CSV files found in `src/main/resources`.
 
 ```
-execution/
-  src/main/java/lob/execution/
-    Client.java                     entry point: wires everything up, submits orders
-    entities/
-      Order.java                    parent/child order (side, ticker, amount, price, time)
-    market/
-      MarketData.java                one historical observation (venue, time, price, volume)
-      Market.java                    loads MarketData from marketdata.csv, grouped by ticker
-      CurrencyConverter.java         USD/CAD conversion, rate loaded from exchangerates.csv
-    executor/
-      ExecutionStrategy.java         the Strategy interface
-      TwapStrategy.java              equal-time slicing
-      VwapStrategy.java              volume-proportional slicing
-      OrderExecutor.java             the Strategy pattern's context
-  src/main/resources/
-    marketdata.csv                  sample NASDAQ (AAPL, MSFT) and TSX (FTS) data
-    exchangerates.csv               sample USD-to-CAD rate
-  src/test/java/lob/execution/
-    AcceptanceTest.java              end-to-end test; passes as-is
-    SpringAcceptanceTest.java        checks the Spring conversion itself; excluded from the
-                                     default build until you run
-                                     `mvn test -DspringTest.skip=false`
+src/main/java/lob/execution/
+  Client.java                   entry point: wires everything up, submits orders
+  entities/
+    Order.java                  parent/child order (side, ticker, amount, price, time)
+  market/
+    MarketData.java              one historical observation (venue, time, price, volume)
+    Market.java                  loads MarketData from marketdata.csv, grouped by ticker
+    CurrencyConverter.java       USD/CAD conversion, rate loaded from exchangerates.csv
+  executor/
+    ExecutionStrategy.java       the Strategy interface
+    TwapStrategy.java            equal-time slicing
+    VwapStrategy.java            volume-proportional slicing
+    OrderExecutor.java           the Strategy pattern's context
+src/main/resources/
+  marketdata.csv                sample NASDAQ (AAPL, MSFT) and TSX (FTS) data
+  exchangerates.csv             sample USD-to-CAD rate
+src/test/java/lob/execution/
+  AcceptanceTest.java            end-to-end test; passes as-is
+  SpringAcceptanceTest.java      checks the Spring conversion itself; excluded from the
+                                 default build until you run
+                                 `mvn test -DspringTest.skip=false`
 ```
