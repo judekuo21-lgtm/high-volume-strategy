@@ -89,8 +89,11 @@ src/main/resources/
   marketdata.csv                sample NASDAQ (AAPL, MSFT) and TSX (FTS) data
   exchangerates.csv             sample USD-to-CAD rate
 src/test/java/lob/execution/
-  AcceptanceTest.java            end-to-end test; passes as-is
-  SpringAcceptanceTest.java      checks the Spring conversion itself; excluded from the
-                                 default build until you run
-                                 `mvn test -DspringTest.skip=false`
+  AcceptanceTest.java                 end-to-end test; passes as-is
+  SpringContextAcceptanceTest.java    checks the Spring configuration/components;
+                                      excluded by default until you run
+                                      `mvn test -DspringContextTest.skip=false`
+  SpringAspectAcceptanceTest.java     checks the currency-conversion aspect;
+                                      excluded by default until you run
+                                      `mvn test -DspringAspectTest.skip=false`
 ```

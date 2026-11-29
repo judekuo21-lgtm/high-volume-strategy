@@ -3,17 +3,30 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>lob</groupId>
-  <artifactId>execution</artifactId>
+  <artifactId>a3-execution-strategy</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <packaging>jar</packaging>
 
-  <name>execution</name>
+  <name>a3-execution-strategy</name>
   <url>http://maven.apache.org</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
+
+    <!--
+      SpringContextAcceptanceTest and SpringAspectAcceptanceTest only
+      compile once the Spring conversion (AppConfig, the aspects package,
+      @Component/@Aspect annotations) has been written, so each is
+      excluded from the build by default. Once you have done that
+      conversion, run:
+        mvn test -DspringContextTest.skip=false -DspringAspectTest.skip=false
+      to compile and run both (each flag can also be passed on its own,
+      to check just that part).
+    -->
+    <springContextTest.exclude>**/SpringContextAcceptanceTest.java</springContextTest.exclude>
+    <springAspectTest.exclude>**/SpringAspectAcceptanceTest.java</springAspectTest.exclude>
   </properties>
 
   <dependencies>
@@ -50,16 +63,9 @@
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.13.0</version>
         <configuration>
-          <!--
-            SpringAcceptanceTest only compiles once the Spring conversion
-            (AppConfig, the aspects package, @Component/@Aspect
-            annotations) has been written, so it is excluded from the
-            build by default. Once you have done that conversion, run:
-              mvn test -DspringTest.skip=false
-            to compile and run it too.
-          -->
           <testExcludes combine.self="override">
-            <testExclude>**/SpringAcceptanceTest.java</testExclude>
+            <testExclude>${springContextTest.exclude}</testExclude>
+            <testExclude>${springAspectTest.exclude}</testExclude>
           </testExcludes>
         </configuration>
       </plugin>
@@ -68,25 +74,28 @@
 
   <profiles>
     <profile>
-      <id>spring-test-enabled</id>
+      <id>spring-context-test-enabled</id>
       <activation>
         <property>
-          <name>springTest.skip</name>
+          <name>springContextTest.skip</name>
           <value>false</value>
         </property>
       </activation>
-      <build>
-        <plugins>
-          <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <version>3.13.0</version>
-            <configuration>
-              <testExcludes combine.self="override" />
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
+      <properties>
+        <springContextTest.exclude>**/nothing-to-exclude-here/**</springContextTest.exclude>
+      </properties>
+    </profile>
+    <profile>
+      <id>spring-aspect-test-enabled</id>
+      <activation>
+        <property>
+          <name>springAspectTest.skip</name>
+          <value>false</value>
+        </property>
+      </activation>
+      <properties>
+        <springAspectTest.exclude>**/nothing-to-exclude-here/**</springAspectTest.exclude>
+      </properties>
     </profile>
   </profiles>
 </project>

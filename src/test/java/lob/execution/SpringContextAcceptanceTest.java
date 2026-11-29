@@ -3,7 +3,6 @@ package lob.execution;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.aspectj.lang.annotation.Aspect;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,7 +10,6 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
 
-import lob.execution.aspects.CurrencyConversionAspect;
 import lob.execution.configuration.AppConfig;
 import lob.execution.executor.OrderExecutor;
 import lob.execution.executor.TwapStrategy;
@@ -23,16 +21,17 @@ import lob.execution.market.Market;
  * Companion to {@link AcceptanceTest}: where that test passes identically
  * whether the execution engine is wired by hand or by Spring, these checks
  * only pass if it has actually been implemented with Spring - a real
- * {@code @Configuration} class, {@code @Component}-annotated classes, and
- * an AspectJ {@code @Aspect} doing the USD-to-CAD conversion.
+ * {@code @Configuration} class and {@code @Component}-annotated classes.
+ *
+ * <p>This class does not check the currency-conversion aspect; see
+ * {@link SpringAspectAcceptanceTest} for that.
  *
  * <p>Unlike {@link AcceptanceTest}, this class is specific to the
  * {@code solution} branch: it does not compile against the plain,
  * non-Spring {@code main} branch, since none of {@code AppConfig},
- * {@code @Configuration}, {@code @Component}, {@code @Aspect}, or
- * {@code CurrencyConversionAspect} exist there.
+ * {@code @Configuration}, or {@code @Component} exist there.
  */
-public class SpringAcceptanceTest {
+public class SpringContextAcceptanceTest {
 
     private AnnotationConfigApplicationContext context;
 
@@ -49,12 +48,6 @@ public class SpringAcceptanceTest {
     @Test
     public void appConfigIsASpringConfigurationClass() {
         assertTrue(AppConfig.class.isAnnotationPresent(Configuration.class));
-    }
-
-    @Test
-    public void currencyConversionIsImplementedAsAnAspectJAspect() {
-        assertTrue(CurrencyConversionAspect.class.isAnnotationPresent(Aspect.class));
-        assertNotNull(context.getBean(CurrencyConversionAspect.class));
     }
 
     @Test
