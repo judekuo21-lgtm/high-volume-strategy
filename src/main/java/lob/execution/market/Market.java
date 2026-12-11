@@ -13,6 +13,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.stereotype.Component;
+@Component
 /**
  * Holds the known {@link MarketData} history for each ticker, loaded once
  * from a CSV file on the classpath (src/main/resources/marketdata.csv).

@@ -30,4 +30,5 @@ public interface ExecutionStrategy {
      *         for a volume-weighted strategy)
      */
     List<Order> execute(Order order, List<MarketData> marketData);
+    String getName();
 }

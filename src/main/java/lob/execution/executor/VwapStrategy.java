@@ -3,9 +3,11 @@ package lob.execution.executor;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Component;
+
 import lob.execution.entities.Order;
 import lob.execution.market.MarketData;
-
+@Component
 /**
  * Volume-Weighted Average Price: splits the order across the available
  * market data timestamps in proportion to each timestamp's share of the
@@ -13,7 +15,11 @@ import lob.execution.market.MarketData;
  * typically more liquid.
  */
 public class VwapStrategy implements ExecutionStrategy {
-
+	@Override
+	public String getName() {
+		String name = "vwap";
+		return name;
+	}
     /**
      * {@inheritDoc}
      *

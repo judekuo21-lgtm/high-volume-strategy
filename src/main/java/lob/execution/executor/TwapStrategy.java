@@ -3,14 +3,21 @@ package lob.execution.executor;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Component;
+
 import lob.execution.entities.Order;
 import lob.execution.market.MarketData;
-
+@Component
 /**
  * Time-Weighted Average Price: splits the order into equal-sized slices,
  * one at each available market data timestamp, regardless of volume.
  */
 public class TwapStrategy implements ExecutionStrategy {
+	@Override
+	public String getName() {
+		String name = "twap";
+		return name;
+	}
 
     /**
      * {@inheritDoc}

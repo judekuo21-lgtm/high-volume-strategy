@@ -7,6 +7,8 @@ import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 
+import org.springframework.stereotype.Component;
+@Component
 /**
  * Converts amounts between USD and CAD using a USD-to-CAD rate loaded
  * from a CSV file on the classpath (src/main/resources/exchangerates.csv).
